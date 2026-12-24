@@ -4,7 +4,11 @@
   "file": "index.html",
   "type": "web",
   "preview": "bg.jpg",
-  "tags": ["Sci-Fi", "Space", "Technology"],
+  "tags": [
+    "Sci-Fi",
+    "Space",
+    "Technology"
+  ],
   "general": {
     "supportsaudioprocessing": true,
     "properties": {
@@ -20,8 +24,14 @@
         "type": "combo",
         "value": "1",
         "options": [
-          { "label": "1 // 3D Saturn Nav", "value": "1" },
-          { "label": "2 // Fastfetch & Cava", "value": "2" }
+          {
+            "label": "1 // 3D Saturn Nav",
+            "value": "1"
+          },
+          {
+            "label": "2 // Fastfetch & Cava",
+            "value": "2"
+          }
         ]
       },
       "customwallpaper": {
@@ -95,6 +105,24 @@
         "text": "WS2 // Telegram",
         "type": "textinput",
         "value": "magistraaaaal.t.me"
+      },
+      "bgbrightness": {
+        "order": 13,
+        "text": "Wallpaper Brightness (Яркость фона %)",
+        "type": "slider",
+        "min": 10,
+        "max": 100,
+        "value": 48,
+        "editable": true
+      },
+      "winopacity": {
+        "order": 14,
+        "text": "Window Opacity (Непрозрачность окон %)",
+        "type": "slider",
+        "min": 20,
+        "max": 100,
+        "value": 86,
+        "editable": true
       }
     }
   }
