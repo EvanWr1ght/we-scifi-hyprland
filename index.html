@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sci-Fi // Arch & Hyprland — Wallpaper Engine</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="wallpaper-layer"></div>
+  <div id="scanlines"></div>
+
+  <!-- Верхняя панель Waybar -->
+  <header class="waybar">
+    <div class="waybar-left">
+      <div class="arch-badge">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 2L3 20l4.5-2.5L12 9l4.5 8.5L21 20L12 2zm0 11.5l-2.2 4.2L12 16.5l2.2 1.2L12 13.5z"/>
+        </svg>
+        <span>ARCH</span>
+      </div>
+      <button class="ws-btn active" data-ws="1">1 // saturn_nav</button>
+      <button class="ws-btn" data-ws="2">2 // telemetry</button>
+    </div>
+
+    <div class="waybar-right">
+      <div class="pill">DRIVE: <span id="drive-pill">NOMINAL</span></div>
+      <div class="pill">WM: <span>Hyprland</span></div>
+      <div class="pill" id="clock-pill">00:00:00</div>
+    </div>
+  </header>
+
+  <!-- Рабочая область -->
+  <main class="desktop">
+    <!-- Воркспейс 1: 3D Сатурн -->
+    <section id="ws-1" class="workspace active">
+      <div class="hypr-win">
+        <div class="win-bar">
+          <div class="win-dots"><i></i><i></i><i></i></div>
+          <span id="win1-title">kitty — saturn_3d_telemetry.sh [CLICK TO WARP]</span>
+          <span>tty1</span>
+        </div>
+        <div class="saturn-stage" id="saturn-stage">
+          <pre id="ascii-canvas"></pre>
+          <div class="saturn-quote" id="saturn-quote">SECTOR 09 // ORBITAL TELEMETRY LOCKED</div>
+          <div class="saturn-hint">[ ЛКМ по планете — гиперпрыжок // Клавиши 1 / 2 — переключение столов ]</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Воркспейс 2: Fastfetch + Cava + Contacts -->
+    <section id="ws-2" class="workspace">
+      <!-- Окно Fastfetch -->
+      <div class="hypr-win win-fetch">
+        <div class="win-bar">
+          <div class="win-dots"><i></i><i></i><i></i></div>
+          <span>kitty — fastfetch</span>
+          <span>zsh</span>
+        </div>
+        <div class="fetch-body">
+          <pre class="arch-ascii" aria-hidden="true">                   -`
+                  .o+`
+                 `ooo/
+                `+oooo:
+               `+oooooo:
+               -+oooooo+:
+             `/:-:++oooo+:
+            `/++++/+++++++:
+           `/++++++++++++++:
+          `/+++ooooooooooooo/`
+         ./ooosssso++osssssso+`
+        .oossssso-````/ossssss+`
+       -osssssso.      :ssssssso.
+      :osssssss/        osssso+++.
+     /ossssssss/        +ssssooo/-
+   `/ossssso+/:-        -:/+osssso+-
+  `+sso+:-`                 `.-/+oso:
+ `++:.                           `-/+/
+ .`                                 `/</pre>
+          <div class="fetch-info">
+            <div class="fetch-host">
+              <span id="host-user">Navigator</span><span class="sep">@</span><span id="host-machine">EvanWr1ght</span>
+            </div>
+            <div class="fetch-row"><b>OS:</b> <span id="fetch-os-val">Arch Linux x86_64</span></div>
+            <div class="fetch-row"><b>WM:</b> <span id="fetch-wm-val">Hyprland (Wayland)</span></div>
+            <div class="fetch-row"><b>Vessel:</b> <span>USCSS Nostromo // NavDeck</span></div>
+            <div class="fetch-row"><b>Stack:</b> <span id="fetch-stack-val">Python, JS, CSS, HTML, C++, Node.js</span></div>
+            <div class="fetch-row"><b>Audio:</b> <span>PipeWire Deep-Space Sonar</span></div>
+            <div class="palette-bars">
+              <span style="background:#f59e0b"></span>
+              <span style="background:#fbbf24"></span>
+              <span style="background:#ef4444"></span>
+              <span style="background:#38bdf8"></span>
+              <span style="background:#10b981"></span>
+              <span style="background:#e2e8f0"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Окно CAVA -->
+      <div class="hypr-win">
+        <div class="win-bar">
+          <div class="win-dots"><i></i><i></i><i></i></div>
+          <span>cava — pipewire-pulse</span>
+          <span>36-BANDS // SONAR</span>
+        </div>
+        <div class="cava-body">
+          <div class="cava-header">
+            <span class="cava-title">SUBSPACE AUDIO SPECTRUM</span>
+            <span class="cava-status" id="cava-status">LISTENING...</span>
+          </div>
+          <div class="cava-eq" id="cava-eq"></div>
+          <div class="cava-footer">
+            <span>20Hz (BASS)</span>
+            <span id="cava-peak">PEAK: 0%</span>
+            <span>20kHz (TREBLE)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Окно Контактов -->
+      <div class="hypr-win">
+        <div class="win-bar">
+          <div class="win-dots"><i></i><i></i><i></i></div>
+          <span>contacts.sh</span>
+          <span>read-only</span>
+        </div>
+        <div class="social-body">
+          <div class="social-item">
+            <span><b>GitHub</b> // <span id="gh-handle-val">https://github.com</span></span>
+            <span class="copy-tag" id="gh-copy">COPY</span>
+          </div>
+          <div class="social-item">
+            <span><b>Telegram</b> // <span id="tg-handle-val">magistraaaaal.t.me</span></span>
+            <span class="copy-tag" id="tg-copy">COPY</span>
+          </div>
+          <div class="social-item">
+            <span><b>Environment</b> // Wallpaper Engine Web</span>
+            <span class="status-active">ACTIVE</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
